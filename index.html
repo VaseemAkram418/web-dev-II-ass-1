@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Web Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+        <header>
+            <h1>Smart Event Dashboard</h1>
+        </header>
+        
+        <main class="box">
+            <section class="box1">
+                <h2>Add New Event</h2>
+
+                <form id="form">
+                    <label>Event Title:</label>
+                    <input type="text">
+
+                    <label>Event Data:</label>
+                    <input type="date">
+
+                    <label>Cateogry:</label>
+                        <select id="option">
+                            <option>Confrence</option>
+                            <option>Workshop</option>
+                            <option>Meeting</option>
+                            <option>Work</option>
+                        </select>
+                        
+                    <label>Description:</label>
+                    <textarea id="text"></textarea>
+                    
+                    <button type="submit">Add Event</button>
+                </form>
+            </section>
+
+            <section id="box2">
+                <h2>My Events</h2>
+
+                <div class="buttons">
+                    <button type="submit" id="clearEvents">Clear All Events</button>
+                    <button type="submit" class="aa" id="sampleEvents">Add Sample Events</button>                                                                                                                             </button>
+                </div>
+
+                <div id="list">
+                    <p><b>No events yet. Add your first event!</b></p>
+                </div>
+            </section>
+        </main>
+
+
+            <section id="DOM">
+                <h2>DOM Manipulation demo</h2>
+                <p id="display"><b>You Pressed:</b> Meta </p>
+            </section>
+        
+</body>
+</html>
+
+<script>
+    // ==========================
+// 1️⃣ Elements Select
+// ==========================
+
+let form = document.getElementById("form");
+let titleInput = document.querySelector("input[type='text']");
+let dateInput = document.querySelector("input[type='date']");
+let category = document.getElementById("option");
+let description = document.getElementById("text");
+
+let eventList = document.getElementById("list");
+let clearBtn = document.getElementById("clearEvents");
+let sampleBtn = document.getElementById("sampleEvents");
+let display = document.getElementById("display");
+
+
+// ==========================
+// 2️⃣ Add Event
+// ==========================
+
+form.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if (titleInput.value === "" || dateInput.value === "") {
+        alert("Please fill all required fields!");
+        return;
+    }
+
+    if (eventList.innerText.includes("No events")) {
+        eventList.innerHTML = "";
+    }
+
+    let newEvent = document.createElement("div");
+    newEvent.className = "event-item";
+
+    newEvent.innerHTML = `
+        <h3>${titleInput.value}</h3>
+        <p><strong>Date:</strong> ${dateInput.value}</p>
+        <p><strong>Category:</strong> ${category.value}</p>
+        <p>${description.value}</p>
+        <hr>
+    `;
+
+    eventList.appendChild(newEvent);
+
+    form.reset();
+});
+
+
+// ==========================
+// 3️⃣ Clear All Events
+// ==========================
+
+clearBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    eventList.innerHTML = "<p><b>No events yet. Add your first event!</b></p>";
+});
+
+
+// ==========================
+// 4️⃣ Add Sample Events
+// ==========================
+
+sampleBtn.addEventListener("click", function(e) {
+
+    e.preventDefault();
+    eventList.innerHTML = "";
+
+    let sample1 = document.createElement("div");
+    sample1.innerHTML = `
+        <h3>Hackathon</h3>
+        <p><strong>Date:</strong> 2026-03-10</p>
+        <p><strong>Category:</strong> Workshop</p>
+        <p>24 hour coding challenge</p>
+        <hr>
+    `;
+
+    let sample2 = document.createElement("div");
+    sample2.innerHTML = `
+        <h3>Team Meeting</h3>
+        <p><strong>Date:</strong> 2026-04-02</p>
+        <p><strong>Category:</strong> Meeting</p>
+        <p>Project discussion</p>
+        <hr>
+    `;
+
+    eventList.appendChild(sample1);
+    eventList.appendChild(sample2);
+});
+
+
+// ==========================
+// 5️⃣ Key Detection (DOM Demo)
+// ==========================
+
+document.addEventListener("keydown", function(e) {
+    display.innerHTML = "<b>You Pressed:</b> " + e.key;
+});
+
+</script>
